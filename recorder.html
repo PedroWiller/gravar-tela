@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Gravador de Tela</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; }
+    button { font-size: 16px; padding: 10px 20px; margin-right: 8px; cursor: pointer; }
+    #status { margin: 16px 0; font-weight: 600; }
+    video { width: 100%; background: #000; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Gravador de Tela</h1>
+  <label><input type="checkbox" id="mic"> Incluir microfone</label>
+  <p>
+    <button id="start">Iniciar gravação</button>
+    <button id="stop" disabled>Parar e salvar</button>
+  </p>
+  <p id="status" role="status">Pronto.</p>
+  <p><small>Para gravar o som de um vídeo, escolha a opção <b>Guia do Chrome</b> (aba), selecione a aba do vídeo
+    e deixe ligado <b>"Compartilhar áudio da guia"</b>. No macOS, "Janela" e "Tela inteira" não capturam áudio.
+    Os arquivos vão para <code>Downloads/&lt;nome da pasta&gt;/</code>.</small></p>
+  <video id="preview" muted autoplay></video>
+  <script src="util.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>
