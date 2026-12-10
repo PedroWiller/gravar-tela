@@ -10,7 +10,7 @@ addEventListener("message", async (e) => {
   const dir = sanitize(folder) || "Gravacoes";
   const url = URL.createObjectURL(blob);
   try {
-    const id = await chrome.downloads.download({ url, filename: `${dir}/video-${stamp()}.webm`, saveAs: false });
+    const id = await chrome.downloads.download({ url, filename: `${dir}/video-${stamp()}.${extOf(blob.type)}`, saveAs: false });
     // Este iframe é removido depois da resposta: só responde quando o download terminou.
     const state = await new Promise((resolve) => {
       chrome.downloads.onChanged.addListener(function on(d) {

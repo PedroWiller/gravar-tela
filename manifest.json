@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Gravador de Tela",
-  "version": "1.1.0",
-  "description": "Grava a tela/aba ou um vídeo da página, com áudio, e salva numa pasta com o nome que você escolher.",
-  "permissions": ["downloads", "scripting", "activeTab"],
+  "version": "1.2.0",
+  "description": "Grava a tela/aba ou um vídeo da página, e baixa vídeos MP4 e HLS direto (sem assistir), numa pasta com o nome que você escolher.",
+  "permissions": ["downloads", "scripting", "activeTab", "webRequest", "storage", "declarativeNetRequest"],
+  "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "background.js" },
   "action": { "default_title": "Gravador de Tela", "default_popup": "popup.html" },
   "web_accessible_resources": [{ "resources": ["saver.html"], "matches": ["<all_urls>"] }]

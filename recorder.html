@@ -13,6 +13,11 @@
 <body>
   <h1>Gravador de Tela</h1>
   <label><input type="checkbox" id="mic"> Incluir microfone</label>
+  <p><label>Qualidade:
+    <select id="quality">
+      <option value="alta" selected>Alta (30 fps, ~7 Mbps em 1080p)</option>
+      <option value="maxima">Máxima (60 fps, ~25 Mbps em 1080p, arquivos grandes)</option>
+    </select></label></p>
   <p>
     <button id="start">Iniciar gravação</button>
     <button id="stop" disabled>Parar e salvar</button>

@@ -23,7 +23,7 @@
   document.documentElement.append(host);
   const $ = (id) => root.getElementById(id);
 
-  let list = [], recorder, chunks, timer, marked;
+  let list = [], recorder, chunks, timer, marked, mime;
 
   function fmt(s) {
     if (!isFinite(s)) return "ao vivo";
@@ -60,7 +60,10 @@
     if (!stream.getVideoTracks().length) throw new Error("o vídeo ainda não carregou, dê play e tente de novo");
 
     chunks = [];
-    recorder = new MediaRecorder(new MediaStream(tracks), { mimeType: "video/webm" });
+    mime = pickMime();
+    // Grava na resolução do próprio vídeo; "maxima" porque reencodar perde qualidade a cada geração.
+    const opts = recOptions(mime, "maxima", stream.getVideoTracks()[0], { width: v.videoWidth, height: v.videoHeight });
+    recorder = new MediaRecorder(new MediaStream(tracks), opts);
     recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
     recorder.onstop = save;
     recorder.start(1000);
@@ -84,7 +87,7 @@
     $("rec").disabled = true;
     $("st").textContent = "Salvando...";
     try {
-      const blob = new Blob(chunks, { type: "video/webm" });
+      const blob = new Blob(chunks, { type: mime });
       const folder = askFolder();
       const token = await chrome.runtime.sendMessage({ type: "token" });
       // O Blob vai para uma página da extensão via postMessage, porque só ela pode usar chrome.downloads.

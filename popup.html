@@ -3,15 +3,35 @@
 <head>
   <meta charset="utf-8">
   <style>
-    body { font-family: system-ui, sans-serif; width: 240px; padding: 8px; }
-    button { display: block; width: 100%; font-size: 14px; padding: 10px; margin: 6px 0; cursor: pointer; }
+    body { font-family: system-ui, sans-serif; width: 340px; padding: 8px; }
+    button { font: inherit; font-size: 14px; padding: 8px; cursor: pointer; }
+    .big { display: block; width: 100%; margin: 6px 0; }
+    label { font-size: 12px; display: block; }
+    #folder { width: 100%; box-sizing: border-box; padding: 6px; margin: 2px 0 8px; font: inherit; }
+    h2 { font-size: 13px; margin: 12px 0 4px; }
+    ul { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; }
+    li { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px solid #ddd; font-size: 12px; }
+    li .info { flex: 1; min-width: 0; }
+    li .url { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    li .meta { color: #666; }
+    .tag { font-weight: 700; font-size: 11px; padding: 1px 5px; border-radius: 4px; background: #e53935; color: #fff; }
+    #empty { font-size: 12px; color: #666; }
     #msg { color: #b00020; font-size: 12px; }
   </style>
 </head>
 <body>
-  <button id="screen">🖥️ Gravar tela / aba</button>
-  <button id="video">🎬 Gravar vídeo da página</button>
+  <label for="folder">Pasta em Downloads</label>
+  <input id="folder" value="Gravacoes">
+
+  <h2>Vídeos detectados nesta aba</h2>
+  <ul id="list"></ul>
+  <p id="empty">Nenhum ainda. Dê play no vídeo (ou recarregue a página) e abra de novo.</p>
+
+  <h2>Gravar (tempo real)</h2>
+  <button class="big" id="screen">🖥️ Gravar tela / aba</button>
+  <button class="big" id="video">🎬 Gravar vídeo da página</button>
   <p id="msg" role="alert"></p>
+  <script src="util.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
