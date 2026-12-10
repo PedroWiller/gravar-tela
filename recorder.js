@@ -1,9 +1,11 @@
 const $ = (id) => document.getElementById(id);
-let recorder, chunks, streams;
+let recorder, chunks, streams, mime;
 
 async function start() {
+  const quality = $("quality").value;
   const display = await navigator.mediaDevices.getDisplayMedia({
-    video: { displaySurface: "browser" }, // abre o seletor na lista de abas, a única que tem áudio no macOS
+    // displaySurface "browser" abre o seletor na lista de abas, a única que tem áudio no macOS
+    video: { displaySurface: "browser", frameRate: { ideal: QUALITY[quality].fps } },
     audio: { suppressLocalAudioPlayback: false },
     systemAudio: "include",
     selfBrowserSurface: "exclude",
@@ -30,7 +32,8 @@ async function start() {
   }
 
   chunks = [];
-  recorder = new MediaRecorder(new MediaStream(tracks), { mimeType: "video/webm" });
+  mime = pickMime();
+  recorder = new MediaRecorder(new MediaStream(tracks), recOptions(mime, quality, display.getVideoTracks()[0]));
   recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
   recorder.onstop = save;
   recorder.start(1000);
@@ -52,11 +55,11 @@ function stop() {
 }
 
 async function save() {
-  const blob = new Blob(chunks, { type: "video/webm" });
+  const blob = new Blob(chunks, { type: mime });
   const folder = askFolder();
   const url = URL.createObjectURL(blob);
   try {
-    await chrome.downloads.download({ url, filename: `${folder}/gravacao-${stamp()}.webm`, saveAs: false });
+    await chrome.downloads.download({ url, filename: `${folder}/gravacao-${stamp()}.${extOf(mime)}`, saveAs: false });
     $("status").textContent = `Salvo em Downloads/${folder}/`;
   } catch (e) {
     $("status").textContent = "Erro ao salvar: " + e.message;
